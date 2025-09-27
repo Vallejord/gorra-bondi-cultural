@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contribución al Arte</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 40px 30px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(10px);
+        max-width: 400px;
+        width: 100%;
+        text-align: center;
+        animation: slideIn 0.6s ease-out;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header {
+        margin-bottom: 30px;
+      }
+
+      .title {
+        font-size: 1.8em;
+        color: #2c3e50;
+        margin-bottom: 10px;
+        font-weight: bold;
+      }
+
+      .subtitle {
+        color: #7f8c8d;
+        font-size: 1em;
+        margin-bottom: 20px;
+      }
+
+      .art-icon {
+        font-size: 3em;
+        margin-bottom: 15px;
+      }
+
+      .donation-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+
+      .donation-btn {
+        background: linear-gradient(45deg, #3498db, #2980b9);
+        color: white;
+        border: none;
+        padding: 15px 12px;
+        border-radius: 12px;
+        font-size: 1em;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 8px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .donation-content {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        z-index: 2;
+        position: relative;
+      }
+
+      .president-photo {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.8);
+        object-fit: cover;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .donation-amount {
+        font-weight: bold;
+      }
+
+      .donation-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+      }
+
+      .donation-btn:active {
+        transform: translateY(0);
+      }
+
+      .audio-section {
+        border-top: 2px solid #ecf0f1;
+        padding-top: 25px;
+        margin-top: 25px;
+      }
+
+      .audio-title {
+        color: #2c3e50;
+        font-size: 1.1em;
+        margin-bottom: 15px;
+        font-weight: 600;
+      }
+
+      .audio-btn {
+        background: linear-gradient(45deg, #e74c3c, #c0392b);
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 25px;
+        font-size: 1em;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+      }
+
+      .audio-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4);
+      }
+
+      .audio-btn:active {
+        transform: translateY(0);
+      }
+
+      .audio-btn.playing {
+        background: linear-gradient(45deg, #27ae60, #229954);
+        animation: pulse 1.5s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+        }
+        50% {
+          box-shadow: 0 8px 25px rgba(39, 174, 96, 0.6);
+        }
+        100% {
+          box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+        }
+      }
+
+      .footer {
+        margin-top: 25px;
+        color: #95a5a6;
+        font-size: 0.9em;
+      }
+
+      .heart {
+        color: #e74c3c;
+        animation: heartbeat 1.5s ease-in-out infinite;
+      }
+
+      @keyframes heartbeat {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          padding: 30px 20px;
+        }
+
+        .donation-buttons {
+          grid-template-columns: 1fr;
+        }
+
+        .title {
+          font-size: 1.6em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="art-icon">🎭</div>
+        <h1 class="title">Gracias por contribuir al arte</h1>
+        <p class="subtitle">Tu apoyo hace posible que el arte llegue a todos</p>
+      </div>
+
+      <div class="donation-buttons">
+        <a href="#" class="donation-btn" onclick="openPayment('link1')">
+          💰 $500
+        </a>
+        <a href="#" class="donation-btn" onclick="openPayment('link2')">
+          💰 $1000
+        </a>
+        <a href="#" class="donation-btn" onclick="openPayment('link3')">
+          💰 $2000
+        </a>
+        <a href="#" class="donation-btn" onclick="openPayment('link4')">
+          💰 $5000
+        </a>
+      </div>
+
+      <div class="audio-section">
+        <h3 class="audio-title">Mensaje del Director</h3>
+        <button class="audio-btn" onclick="toggleAudio()">
+          <span id="audioIcon">🎵</span>
+          <span id="audioText">Reproducir mensaje</span>
+        </button>
+      </div>
+
+      <div class="footer">
+        <p>Hecho con <span class="heart">♥</span> para la cultura</p>
+      </div>
+    </div>
+
+    <script>
+      // Enlaces de MercadoPago - Reemplaza estos con tus enlaces reales
+      const paymentLinks = {
+        link1: "https://www.mercadopago.com.ar/tu-link-500",
+        link2: "https://www.mercadopago.com.ar/tu-link-1000",
+        link3: "https://www.mercadopago.com.ar/tu-link-2000",
+        link4: "https://www.mercadopago.com.ar/tu-link-5000",
+      };
+
+      // Variables para el audio
+      let audio = null;
+      let isPlaying = false;
+
+      // Función para abrir enlaces de pago
+      function openPayment(linkKey) {
+        // Aquí reemplazas con tus enlaces reales de MercadoPago
+        window.open(paymentLinks[linkKey], "_blank");
+      }
+
+      // Función para reproducir/pausar audio
+      function toggleAudio() {
+        const audioBtn = document.querySelector(".audio-btn");
+        const audioIcon = document.getElementById("audioIcon");
+        const audioText = document.getElementById("audioText");
+
+        if (!audio) {
+          // Aquí debes reemplazar la URL con la ruta a tu archivo de audio
+          audio = new Audio("ruta-a-tu-archivo-de-audio.mp3");
+
+          audio.onended = function () {
+            resetAudioButton();
+          };
+
+          audio.onerror = function () {
+            alert(
+              "No se pudo cargar el audio. Verifica que el archivo esté disponible."
+            );
+            resetAudioButton();
+          };
+        }
+
+        if (!isPlaying) {
+          audio
+            .play()
+            .then(() => {
+              isPlaying = true;
+              audioBtn.classList.add("playing");
+              audioIcon.textContent = "⏸️";
+              audioText.textContent = "Pausar mensaje";
+            })
+            .catch((error) => {
+              console.error("Error al reproducir audio:", error);
+              alert(
+                "No se pudo reproducir el audio. Asegúrate de que el archivo esté disponible."
+              );
+            });
+        } else {
+          audio.pause();
+          resetAudioButton();
+        }
+      }
+
+      function resetAudioButton() {
+        const audioBtn = document.querySelector(".audio-btn");
+        const audioIcon = document.getElementById("audioIcon");
+        const audioText = document.getElementById("audioText");
+
+        isPlaying = false;
+        audioBtn.classList.remove("playing");
+        audioIcon.textContent = "🎵";
+        audioText.textContent = "Reproducir mensaje";
+      }
+
+      // Efectos visuales adicionales
+      document.querySelectorAll(".donation-btn").forEach((btn) => {
+        btn.addEventListener("click", function (e) {
+          // Efecto de click
+          const ripple = document.createElement("div");
+          ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255,255,255,0.6);
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    left: ${e.offsetX - 10}px;
+                    top: ${e.offsetY - 10}px;
+                    width: 20px;
+                    height: 20px;
+                    pointer-events: none;
+                `;
+
+          this.style.position = "relative";
+          this.style.overflow = "hidden";
+          this.appendChild(ripple);
+
+          setTimeout(() => {
+            ripple.remove();
+          }, 600);
+        });
+      });
+
+      // CSS para la animación de ripple
+      const style = document.createElement("style");
+      style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+      document.head.appendChild(style);
+    </script>
+  </body>
+</html>
